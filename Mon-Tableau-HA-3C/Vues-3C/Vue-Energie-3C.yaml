@@ -1,0 +1,436 @@
+title: Énergies
+path: Vue-Energies-3C
+icon: mdi:flash-outline
+type: sections
+max_columns: 3
+cards: []
+dashboard_header:
+  scene: energie
+  title: Énergies
+  icon: mdi:flash-outline
+  scene_state:
+    layout: Now
+    grid: sensor.meter00_power
+  status:
+    text: "{{ 'Pointe' if is_state('binary_sensor.hydro_quebec_maison_critical_peak_in_progress', 'off') else 'Pointe' }}"
+    color: "{{ 'green' if is_state('binary_sensor.hydro_quebec_maison_critical_peak_in_progress', 'off') else 'red' }}"
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        icon: mdi:open-in-app
+        heading_style: title
+        heading: Paramètres du compte
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.hydro_quebec_maison_current_billing_period_rate"
+          - tuile5_name: "Tarif"
+          - tuile5_icon: "mdi:playlist-check"
+          - tuile5_color: "red"
+        grid_options:
+          columns: 3
+          rows: 1.7
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.hydro_quebec_maison_current_billing_period_rate_option"
+          - tuile5_name: "Option"
+          - tuile5_icon: "mdi:arrow-all"
+          - tuile5_color: "yellow"
+        grid_options:
+          columns: 3
+          rows: 1.7
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "binary_sensor.hydro_quebec_maison_current_period_epp_enabled"
+          - tuile5_name: "Égaux"
+          - tuile5_icon: "mdi:code-equal"
+          - tuile5_color: "green"
+        grid_options:
+          columns: 3
+          rows: 1.7
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.hydro_quebec_maison_balance"
+          - tuile5_name: "Paiements"
+          - tuile5_icon: "mdi:code-equal"
+          - tuile5_color: "blue"
+        grid_options:
+          columns: 3
+          rows: 1.7
+
+      - type: heading
+        icon: mdi:open-in-app
+        heading_style: title
+        heading: Données pour la période
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.hydro_quebec_maison_current_billing_period_duration"
+          - tuile5_name: "Période"
+          - tuile5_icon: "mdi:calendar-month"
+          - tuile5_color: "red"
+        grid_options:
+          columns: 3
+          rows: 1.7
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.hydro_quebec_maison_current_billing_period_current_day"
+          - tuile5_name: "Jours"
+          - tuile5_icon: "mdi:calendar-month"
+          - tuile5_color: "yellow"
+        grid_options:
+          columns: 3
+          rows: 1.7
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.hydro_quebec_maison_current_billing_period_daily_bill_mean"
+          - tuile5_name: "Paiements"
+          - tuile5_icon: "mdi:currency-usd"
+          - tuile5_color: "green"
+        grid_options:
+          columns: 3
+          rows: 1.7
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.hydro_quebec_maison_current_billing_period_daily_consumption_mean"
+          - tuile5_name: "kWhs"
+          - tuile5_icon: "mdi:lightning-bolt-circle"
+          - tuile5_color: "blue"
+        grid_options:
+          columns: 3
+          rows: 1.7
+
+      - type: heading
+        heading: Coût actuellement et prévisions
+        heading_style: title
+        icon: mdi:currency-usd
+        badges:
+          - type: entity
+            show_state: true
+            show_icon: false
+            entity: sensor.hydro_quebec_maison_current_billing_period_total_to_date
+            state_content: state
+          - type: entity
+            show_state: true
+            show_icon: false
+            entity: sensor.hydro_quebec_maison_current_billing_period_projected_bill
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - type: statistics-graph
+        grid_options:
+          columns: 12
+          rows: 3.5
+        entities:
+          - entity: sensor.hydro_quebec_maison_current_billing_period_projected_bill
+            name: Prévisions
+            color: red
+          - entity: sensor.hydro_quebec_maison_current_billing_period_total_to_date
+            name: Actuellement
+            color: green
+        days_to_show: 30
+        period: week
+        chart_type: line
+        stat_types:
+          - state
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre ) !important;
+            }
+
+  - type: grid
+    cards:
+      - type: heading
+        heading_style: title
+        heading: kWh actuellement
+        icon: mdi:lightning-bolt-circle
+        grid_options:
+          columns: full
+          rows: 0.3
+        badges:
+          - type: entity
+            show_state: true
+            show_icon: false
+            entity: sensor.hydro_quebec_maison_current_billing_period_total_consumption
+          - type: entity
+            show_state: true
+            show_icon: false
+            entity: >-
+              sensor.hydro_quebec_maison_current_billing_period_projected_total_consumption
+
+      - type: statistics-graph
+        entities:
+          - entity: sensor.hydro_quebec_maison_current_billing_period_total_consumption
+            color: teal
+        hours_to_show: 24
+        period: day
+        chart_type: bar
+        stat_types:
+          - sum
+        hide_legend: true
+        grid_options:
+          columns: 12
+          rows: 3.5
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre ) !important;
+            }
+
+      - type: heading
+        heading_style: title
+        heading: kWh 30 jours
+        icon: mdi:lightning-bolt-circle
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - type: statistics-graph
+        entities:
+          - entity: sensor.meter00_power
+            name: Compteur Hydro
+            color: accent
+        days_to_show: 30
+        period: day
+        chart_type: line
+        stat_types:
+          - max
+          - mean
+          - min
+        hide_legend: true
+        grid_options:
+          columns: 12
+          rows: 3.7
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre ) !important;
+            }
+
+  - type: grid
+    cards:
+      - type: heading
+        icon: mdi:transmission-tower-off
+        heading_style: title
+        heading: Nombre de panne
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - type: entities
+        entities:
+          - type: custom:vertical-stack-in-card
+            cards:
+              - type: heading
+                icon: mdi:transmission-tower-off
+                heading_style: title
+                heading: Pannes au Québec
+              - type: custom:mini-graph-card
+                entities:
+                  - entity: sensor.hq_pannes_nombre_de_client_touche_quebec
+                    unit: clients affectés
+                    show_graph: true
+                    show_state: true
+                  - entity: sensor.hq_pannes_nombre_de_pannes_quebec
+                    name: Interruptions
+                    unit: pannes
+                    show_graph: false
+                    show_state: true
+                  - entity: sensor.hq_pannes_nombre_de_client_raccorde_quebec
+                    name: Clients
+                    unit: Clients
+                    show_graph: false
+                    show_state: true
+                  - entity: sun.sun
+                    show_line: false
+                    show_points: false
+                    show_legend: false
+                    color: gray
+                    y_axis: secondary
+                state_map:
+                  - value: below_horizon
+                    label: Nuit
+                  - value: above_horizon
+                    label: Jour
+                hours_to_show: 24
+                points_per_hour: 4
+                animate: true
+                line_width: 3
+                show:
+                  name: false
+                  icon: false
+                  extrema: true
+                  fill: fade
+                hour24: true
+              - type: markdown
+                content: "---"
+              - type: heading
+                icon: mdi:transmission-tower-off
+                heading_style: title
+                heading: Pannes pour la ville de Shawinigan-sud
+              - type: horizontal-stack
+                cards:
+                  - type: custom:mushroom-template-card
+                    primary: Nombres de clients
+                    secondary: >-
+                      {{states('sensor.hq_pannes_nombre_de_client_raccorde_shawinigan_sud')}}
+                    icon: mdi:account-group
+                    icon_color: lightblue
+                    fill_container: true
+                    layout: vertical
+                    tap_action:
+                      action: none
+                    hold_action:
+                      action: none
+                    double_tap_action:
+                      action: none
+                    card_mod:
+                      style:
+                        ha-tile-info$: |
+                          .secondary {
+                             font-size: 18px !important;
+                          }
+                  - type: custom:mushroom-template-card
+                    primary: Nombres de pannes
+                    secondary: >-
+                      {{states('sensor.hq_pannes_nombre_de_pannes_shawinigan_sud')}}
+                    icon: mdi:transmission-tower-off
+                    icon_color: red
+                    fill_container: true
+                    layout: vertical
+                    tap_action:
+                      action: none
+                    hold_action:
+                      action: none
+                    double_tap_action:
+                      action: none
+                    card_mod:
+                      style:
+                        ha-tile-info$: |
+                          .secondary {
+                             font-size: 18px !important;
+                          }
+                  - type: custom:mushroom-template-card
+                    primary: Clients affectés
+                    secondary: >-
+                      {{states('sensor.hq_pannes_nombre_de_client_touche_shawinigan_sud')}}
+                    icon: mdi:home-account
+                    icon_color: yellow
+                    fill_container: true
+                    layout: vertical
+                    tap_action:
+                      action: none
+                    hold_action:
+                      action: none
+                    double_tap_action:
+                      action: none
+                    card_mod:
+                      style:
+                        ha-tile-info$: |
+                          .secondary {
+                             font-size: 18px !important;
+                          }
+        grid_options:
+          columns: 12
+          rows: 7.4
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre ) !important;
+            }
+
+  - type: grid
+    cards:
+      - type: heading
+        heading: Hydro-Québec Production Demande
+        heading_style: title
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - type: custom:sankey-chart
+        layout: auto
+        height: 260
+        unit_prefix: M
+        round: 1
+        convert_units_to: ""
+        min_box_size: 40
+        min_box_distance: 10
+        show_states: true
+        show_units: true
+        show_names: true
+        wide: true
+        min_state: 0
+        show_icons: true
+        sort_by: state
+        nodes:
+          - id: sensor.hydro_quebec_production_hydraulique
+            section: 0
+            name: Hydrolique
+            color: blue
+            icon: mdi:hydro-power
+          - id: sensor.hydro_quebec_production_autres
+            section: 0
+            name: Autres
+            color: green
+          - id: sensor.hydro_quebec_production_solaire
+            section: 0
+            name: Solaire
+            color: Brown
+            icon: mdi:solar-power-variant-outline
+          - id: sensor.hydro_quebec_production_eolien
+            section: 0
+            name: Éolienne
+            color: red
+            icon: mdi:wind-turbine
+          - id: sensor.hydro_quebec_production_total
+            section: 1
+            name: Production
+            color: Steelblue
+          - id: sensor.hydro_quebec_demande_de_puissance_reseau
+            section: 2
+            name: Demande
+            color: Orange
+        links:
+          - source: sensor.hydro_quebec_production_hydraulique
+            target: sensor.hydro_quebec_production_total
+          - source: sensor.hydro_quebec_production_autres
+            target: sensor.hydro_quebec_production_total
+          - source: sensor.hydro_quebec_production_solaire
+            target: sensor.hydro_quebec_production_total
+          - source: sensor.hydro_quebec_production_eolien
+            target: sensor.hydro_quebec_production_total
+          - source: sensor.hydro_quebec_production_total
+            target: sensor.hydro_quebec_demande_de_puissance_reseau
+        grid_options:
+          columns: full
+          rows: auto
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: rgba(30, 196, 229, 0.5) 1px 13px 27px 0px, rgba(212, 244, 250, 0.5) 0px 8px 16px -8px;
+            }
+    column_span: 3

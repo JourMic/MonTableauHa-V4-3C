@@ -1,0 +1,138 @@
+title: Équipements
+path: Vue-equipements-3C
+icon: mdi:robot-vacuum
+type: sections
+max_columns: 3
+cards: []
+dashboard_header:
+  scene: equipements
+  title: Équipements
+  icon: mdi:robot-vacuum
+  scene_state:
+    printer: sensor.canon_pro_100_series
+    vacuum: vacuum.salle_deau_roomba_un
+  status:
+    text: "{{ 'Bac un' if is_state('binary_sensor.salle_deau_roomba_un_bin_full', 'off') else 'Bac un Plein' }}"
+    color: "{{ 'green' if is_state('binary_sensor.salle_deau_roomba_un_bin_full', 'off') else 'red' }}"
+ 
+sections:
+  - type: grid
+    cards:
+    
+      - type: heading
+        icon: mdi:robot-vacuum
+        heading_style: title
+        heading: Roomba J9+ Un
+        grid_options:
+          columns: full
+          rows: 0.3
+    
+      - type: custom:vacuum-card
+        entity: vacuum.salle_deau_roomba_un
+        image: j955020
+        device: e64aab9a4fbd82f6d3e1193d3dd7557d
+        show_map: never
+        collapsed:
+          - dock
+          - routines
+          - consumables
+          - stats
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }
+            
+      - type: custom:vacuum-map-card
+        entity: vacuum.salle_deau_roomba_un
+        rotation: '90'
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }
+
+  - type: grid
+    cards:
+    
+      - type: heading
+        icon: mdi:robot-vacuum
+        heading_style: title
+        heading: Roomba J9+ Deux
+        grid_options:
+          columns: full
+          rows: 0.3
+    
+      - type: custom:vacuum-card
+        entity: vacuum.bureau_roomba_deux
+        device: 8b5819bd000accc17d0b07f9e2948067
+        image: j955020
+        show_map: never
+        collapsed:
+          - dock
+          - routines
+          - consumables
+          - stats
+        crop:
+          top: 400
+          bottom: 400
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }
+            
+      - type: custom:vacuum-map-card
+        entity: vacuum.bureau_roomba_deux
+        rotation: '90'
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }
+    
+  - type: grid
+    cards:
+    
+      - type: heading
+        icon: mdi:printer-outline
+        heading_style: title
+        heading: Imprimante
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - type: custom:printer-card
+        device_id: 363f7d490ca464a556bdb120497165f8
+        name: Canon
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }
+
+      - type: heading
+        icon: mdi:battery-alert-variant
+        heading_style: title
+        heading: Piles
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - title: États des Piles
+        icon: mdi:battery-charging-10
+        icon_color: "yellow"
+        source: all
+        warn: 30
+        alert: 15
+        lqi_warn: 50
+        silent_hours: 25
+        exclude: []
+        expanded: false
+        theme: v2
+        type: custom:serveur-ha-zigbee-card
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }

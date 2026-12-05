@@ -1,0 +1,429 @@
+title: Principale 3C
+path: Vue-principale-3C
+icon: mdi:home-circle-outline
+type: sections
+max_columns: 3
+cards: []
+dense_section_placement: true
+dashboard_header:
+  scene: maison
+  mode: auto
+  title: Ma Maison
+  icon: mdi:home-circle-outline
+  scene_state:
+    lights: "{{ states.light | selectattr('state', 'eq', 'on') | list | count }}"
+  status:
+    text: "{{ 'Porte Verrouillee' if is_state('lock.porte_d_entree', 'locked') else 'Porte Deverrouillee' }}"
+    color: "{{ 'green' if is_state('lock.porte_d_entree', 'locked') else 'red' }}"
+
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading: "Météo"
+        icon: mdi:weather-partly-rainy
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      - type: custom:sun-weather-card
+        entity: weather.forecast_shawinigan_sud
+        forecast_days: 7
+        current_temp_entity: sensor.st_00032986_temperature
+        location: Shawinigan
+        details:
+          - attribute: wind
+            decimals: 0
+          - attribute: precipitation
+            decimals: 0
+          - attribute: precipitation_probability
+            decimals: 0
+          - attribute: sunrise
+            decimals: 0
+          - attribute: sunset
+            decimals: 0
+        language: system
+        time_format: "24"
+        forecast_layout: graph
+        forecast_hours: 24
+        weather_background: header
+        weather_background_animated: true
+        forecast_type: hourly
+        graph_precip_bars: true
+        light_text: true
+        show_forecast_toggle: false
+        show_forecast_attribute_toggle: false
+        show_time: false
+        show_date: false
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+        double_tap_action:
+          action: none
+        custom_details:
+          - entity: sensor.st_00032986_intensite_des_precipitations
+            icon: mdi:weather-pouring
+          - entity: sensor.st_00032986_index_uv
+            icon: mdi:sun-wireless
+          - entity: sensor.st_00032986_humidite
+            icon: mdi:water-percent
+          - entity: sensor.shawinigan_cas
+            icon: mdi:air-filter
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre) !important;
+             }
+
+      - type: heading
+        heading: Personnes
+        icon: mdi:account
+        grid_options:
+          columns: full
+          rows: 0.7
+
+      - type: custom:decluttering-card-plus
+        template: personne_1
+        variables:
+          - personne1_personne: "person.brigitte"
+          - personne1_navigation_path: "/tableau-ha-3c/Sous-Vue-Personne-Brigitte-3C"
+        grid_options:
+          columns: 3
+          rows: Auto
+
+      - type: custom:decluttering-card-plus
+        template: personne_1
+        variables:
+          - personne1_personne: "person.valerie"
+          - personne1_navigation_path: "/tableau-ha-3c/Sous-Vue-Personne-Valerie-3C"
+        grid_options:
+          columns: 3
+          rows: Auto
+
+      - type: custom:decluttering-card-plus
+        template: personne_1
+        variables:
+          - personne1_personne: "person.claude"
+          - personne1_navigation_path: "/tableau-ha-3c/Sous-Vue-Personne-Claude-3C"
+        grid_options:
+          columns: 3
+          rows: Auto
+
+      - type: custom:decluttering-card-plus
+        template: personne_1
+        variables:
+          - personne1_personne: "person.nasdemichel"
+          - personne1_navigation_path: "/tableau-ha-3c/Sous-Vue-Personne-Michel-3C"
+        grid_options:
+          columns: 3
+          rows: Auto
+
+      - type: heading
+        icon: mdi:lightbulb
+        heading: Éclairages
+        grid_options:
+          columns: full
+          rows: 0.7
+
+      - type: custom:decluttering-card-plus
+        template: appliance
+        variables:
+          - appliance_entity: "light.salon"
+          - appliance_name: "Salon"
+          - appliance_image: "/local/images/Hue.png"
+        grid_options:
+          columns: 3
+          rows: 2
+
+      - type: custom:decluttering-card-plus
+        template: appliance
+        variables:
+          - appliance_entity: "light.govee_tele"
+          - appliance_name: "Govee"
+          - appliance_image: "/local/images/Govee.png"
+        grid_options:
+          columns: 3
+          rows: 2
+
+      - type: custom:decluttering-card-plus
+        template: appliance
+        variables:
+          - appliance_entity: "light.exterieure_avant"
+          - appliance_name: "Avant"
+          - appliance_image: "/local/images/Lampadaire.png"
+          - appliance_size: "55"
+        grid_options:
+          columns: 3
+          rows: 2
+
+      - type: custom:decluttering-card-plus
+        template: appliance
+        variables:
+          - appliance_entity: "light.neviweb130_lumiere_exterieurs_arriere"
+          - appliance_name: "Arrière"
+          - appliance_image: "/local/images/LumiereArr.png"
+        grid_options:
+          columns: 3
+          rows: 2
+
+  - type: grid
+    cards:
+      - type: heading
+        icon: mdi:heat-wave
+        heading: Chauffage
+        entities:
+          - show_state: true
+            show_icon: true
+            entity: sensor.maison_thermopompe_temperature
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      - type: custom:climate-air-overview-card
+        title: Themopompe
+        icon: mdi:air-conditioner
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre) !important;
+             }
+
+      - type: heading
+        heading_style: title
+        grid_options:
+          columns: full
+          rows: 0.4
+        heading: Caméras
+
+      - type: custom:alarm-card
+        entity: alarm_control_panel.blink_ca_exterieures
+        title: Extérieure
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre) !important;
+             }
+
+      - type: custom:alarm-card
+        entity: alarm_control_panel.blink_ca_interieures
+        title: Intérieure
+        show_controls: false
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre) !important;
+             }
+
+      - type: heading
+        heading_style: title
+        grid_options:
+          columns: full
+          rows: 0.4
+        heading: Porte avant
+
+      - type: custom:smartlock-card
+        entity: lock.porte_d_entree
+        show_details: false
+        show_settings: false
+        show_activity: false
+        show_controls: false
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre) !important;
+             }
+
+  - type: grid
+    cards:
+      - type: heading
+        heading: Calendrier
+        icon: mdi:calendar-month-outline
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      - type: custom:calendar-tasks-card
+        calendars:
+          - calendar.agenda_de_michel
+          - calendar.sports_de_michel
+        todos:
+          - todo.mes_taches
+        title: Agenda de Michel
+        event_progress: line
+        show_current_date: true
+        show_view_switch: true
+        show_add_event: false
+        show_collapse_button: false
+        days: 3
+        allow_complete: true
+        limit_events_visible: true
+        max_events_visible: 3
+        background_image: /local/images/Star_trek.png
+        background_overlay: 0.6
+        compact_mode: true
+        grid_options:
+          columns: full
+          rows: auto
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre) !important;
+             }
+
+      - type: heading
+        icon: mdi:emoticon-happy-outline
+        heading_style: title
+        heading: Anniversaires
+        grid_options:
+          columns: full
+          rows: 0.4
+
+      - type: custom:countdown-card
+        max_items: 3
+        calendars:
+          - calendar.anniversaires
+          - calendar.anniversaires_de_michel
+          - calendar.jours_feries_de_michel
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }
+
+badges:
+  - type: alert
+    show_name: false
+    show_state: false
+    show_icon: true
+    entity: lock.porte_d_entree
+    clear_color: green
+    alert_color: yellow
+    tap_action: none
+
+  - type: custom:decluttering-card-plus
+    template: badges-alertes
+    variables:
+      - badges_alertes_entity: "binary_sensor.porte_d_entree_porte"
+
+  - type: alert
+    show_name: false
+    show_state: false
+    show_icon: true
+    entity: binary_sensor.shawinigan_sud_binary_sensors_is_raining
+    clear_color: green
+    alert_color: yellow
+    tap_action:
+      action: navigate
+      navigation_path: /tableau-ha/Sous-Vue-Pluie
+
+  - type: alert
+    show_name: false
+    show_state: false
+    show_icon: true
+    entity: binary_sensor.shawinigan_sud_binary_sensors_is_freezing
+    clear_color: green
+    alert_color: yellow
+    tap_action:
+      action: navigate
+      navigation_path: /tableau-ha-3c/Sous-Vue-Historique-Des-Températures-3C
+
+  - type: custom:decluttering-card-plus
+    template: badges-alertes
+    variables:
+      - badges_alertes_entity: "binary_sensor.shawinigan_sud_binary_sensors_is_lightning"
+
+  - type: entity
+    entity: sensor.nombre_de_lumieres_allumees
+    show_name: false
+    show_state: true
+    show_icon: true
+    icon: mdi:lightbulb
+    color: red
+    visibility:
+      - condition: state
+        entity: sensor.nombre_de_lumieres_allumees
+        state_not: "0"
+    tap_action:
+      action: navigate
+      navigation_path: /tableau-ha-3c/Sous-Vue-Lumieres-3C
+
+  - type: entity
+    entity: sensor.nombre_de_mise_a_jour_total
+    show_name: false
+    show_state: true
+    show_icon: true
+    icon: mdi:update
+    color: red
+    visibility:
+      - condition: state
+        entity: sensor.nombre_de_mise_a_jour_total
+        state_not: "0"
+    tap_action:
+      action: navigate
+      navigation_path: /tableau-ha-3c/Sous-Vue-Mise-A-Jour-3C
+
+  - type: custom:decluttering-card-plus
+    template: badge-collectes
+    variables:
+      - collectes_entity: "sensor.collecte_shawinigan_ordures_date"
+
+  - type: custom:decluttering-card-plus
+    template: badge-collectes
+    variables:
+      - collectes_entity: "sensor.collecte_shawinigan_matieres_recyclables_date"
+
+  - type: custom:decluttering-card-plus
+    template: badge-collectes
+    variables:
+      - collectes_entity: "sensor.collecte_shawinigan_matieres_compostables_date"
+
+  - type: entity
+    show_name: true
+    show_state: false
+    show_icon: true
+    entity: sensor.defi_hilo_in_progress
+    icon: mdi:progress-alert
+    name: Défi en cour
+    color: red
+    visibility:
+      - condition: state
+        entity: sensor.defi_hilo_in_progress
+        state: "True"
+    show_entity_picture: true
+    display_type: minimal
+    tap_action: none
+
+  - type: custom:decluttering-card-plus
+    template: badge-conditions
+    variables:
+      - conditions_entity: "sensor.defi_hilo_nb_defi_planifies"
+      - conditions_icon: "mdi:progress-alert"
+
+  - type: entity
+    show_name: true
+    show_state: false
+    show_icon: true
+    entity: sensor.shawinigan_resume
+    name: Alerte
+    icon: mdi:alert
+    color: red
+    visibility:
+      - condition: or
+        conditions:
+          - condition: state
+            entity: sensor.shawinigan_avis
+            state_not: "0"
+          - condition: state
+            entity: sensor.shawinigan_terminaisons
+            state_not: "0"
+          - condition: state
+            entity: sensor.shawinigan_bulletins
+            state_not: "0"
+          - condition: state
+            entity: sensor.shawinigan_veilles
+            state_not: "0"
+          - condition: state
+            entity: sensor.shawinigan_alertes
+            state_not: "0"
+    tap_action: none

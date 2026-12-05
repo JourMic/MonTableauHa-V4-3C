@@ -1,0 +1,41 @@
+title: Personne Claude 3C
+path: Sous-Vue-Personne-Claude-3C
+icon: mdi:account
+subview: true
+type: sections
+max_columns: 2
+cards: []
+dashboard_header:
+  scene: personnes # or personnes, presence
+  title: Claude
+  scene_state:
+    people: # person entities: their picture, name and state (home, a zone, away)
+      - person.claude
+  subtitle: >-
+    {{ states('sensor.date_du_jour') }} - {{ now().strftime("%H:%M") }} -
+    {{ states('sensor.periode_du_jour') }} {{ state_attr('person.claude', 'friendly_name') }}
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading_style: title
+        heading: Personne
+        icon: mdi:account
+
+      - type: custom:tracker-card
+        person: person.claude
+
+  - type: grid
+    cards:
+      - type: heading
+        heading_style: title
+        heading: Carte
+        icon: mdi:map
+
+      - type: map
+        entities:
+          - entity: person.claude
+        theme_mode: auto
+        grid_options:
+          columns: 12
+          rows: 10

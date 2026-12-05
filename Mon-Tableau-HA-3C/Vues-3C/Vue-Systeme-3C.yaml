@@ -1,0 +1,113 @@
+title: Système 3C
+path: Vue-Systeme-3C
+icon: mdi:server-network-outline
+type: sections
+dense_section_placement: true
+max_columns: 3
+cards: []
+dashboard_header:
+  scene: systeme
+  title: Système
+  icon: mdi:server-network-outline
+  scene_state:
+    alert: binary_sensor.nasasustor_volume_1_probleme
+  status:
+    text: "{{ 'NAS Ok' if is_state('binary_sensor.nasasustor_volume_1_probleme', 'off') else 'Problème NAS' }}"
+    color: "{{ 'green' if is_state('binary_sensor.nasasustor_volume_1_probleme', 'off') else 'red' }}"
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        icon: mdi:raspberry-pi
+        heading_style: title
+        heading: RPI
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      - type: custom:serveur-ha-card
+        title: Serveur HA
+        subtitle: Serveur Home Assistant
+        icon: mdi:raspberry-pi
+        show_power: false
+        net_max: 100
+        cpu_warn: 70
+        cpu_alert: 90
+        temp_warn: 60
+        temp_alert: 75
+        ram_warn: 75
+        ram_alert: 90
+        disk_warn: 75
+        disk_alert: 90
+        show_fan: false
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre);
+            }
+
+  - type: grid
+    cards:
+      - type: heading
+        icon: mdi:nas
+        heading_style: title
+        heading: NAS
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      - type: custom:nas-card
+        title: Nas Assustor
+        show_wake: true
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre);
+            }
+
+  - type: grid
+    cards:
+      - type: heading
+        icon: mdi:monitor-cellphone-star
+        heading_style: title
+        heading: Appareils en charge
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      - type: custom:device-card
+        exclude:
+          - d967544dbeeacd7c29b82abe97c186da
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }
+
+      - type: heading
+        heading_style: title
+        heading: ""
+        grid_options:
+          columns: full
+          rows: 0.5
+        card_mod:
+          style: |
+            .content.title {
+              font-size: 25px;
+            }
+
+      - type: heading
+        icon: mdi:speedometer
+        heading_style: title
+        heading: Téléversement - téléchargement
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      - type: custom:speedtest-card
+        show_stats: false
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }

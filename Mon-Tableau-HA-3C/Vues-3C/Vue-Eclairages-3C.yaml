@@ -1,0 +1,85 @@
+title: Éclairages 3C
+path: Vue-Eclairages-3C
+icon: mdi:lamps-outline
+type: sections
+max_columns: 3
+cards: []
+dashboard_header:
+  scene: eclairage
+  title: Éclairages et prises
+  icon: mdi:lamps-outline
+  scene_state:
+    lights: "{{ states.light | selectattr('state', 'eq', 'on') | list | count }}"
+    plugs: "{{ states.switch | selectattr('state', 'eq', 'on') | list | count }}"
+    led: light.govee_tele
+sections:
+  - type: grid
+    cards:
+    
+      - type: heading
+        icon: mdi:ceiling-light-multiple-outline
+        heading_style: title
+        heading: Éclairages
+        grid_options:
+          columns: full
+          rows: 0.5
+    
+      - type: custom:lumieres-card
+        icon: mdi:lamps
+        show_scenes: false
+        layout: list
+        show_off: true
+        exclude:
+          - light.salon
+          - light.lampe_lecture
+          - light.echangeur
+          - light.salle_familiale_2
+          - light.salle_familiale
+          - light.chambre_des_maitres
+          - light.chevets
+          - light.salle_de_bain_2
+          - light.exterieure_avant_2
+          - light.exterieure_avant
+          - light.neviweb130_light_dm2500zb
+          - light.govee_tele_segment_001
+          - light.govee_tele_segment_002
+          - light.govee_tele_segment_003
+          - light.govee_tele_segment_004
+          - light.govee_tele_segment_005
+          - light.govee_tele_segment_006
+          - light.govee_tele_segment_007
+          - light.govee_tele_segment_008
+          - light.govee_tele_segment_009
+          - light.govee_tele_segment_010
+          - light.govee_tele_segment_011
+          - light.govee_tele_segment_012
+          - light.govee_tele_segment_013
+          - light.govee_tele_segment_014
+          - light.govee_tele_segment_015
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre) !important;
+             }
+    column_span: 2
+
+  - type: grid
+    cards:
+    
+      - type: heading
+        icon: mdi:power-socket
+        heading_style: title
+        heading: Prises
+        grid_options:
+          columns: full
+          rows: 0.5
+    
+      - type: custom:prises-card
+        title: Prises
+        icon: mdi:power-socket-us
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre) !important;
+             }
+    column_span: 1

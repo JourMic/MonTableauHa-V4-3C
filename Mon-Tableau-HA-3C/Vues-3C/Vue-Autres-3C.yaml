@@ -1,0 +1,187 @@
+title: Autres
+path: Vue-Autres-3C
+icon: mdi:plus-circle-outline
+type: sections
+max_columns: 3
+cards: []
+dashboard_header:
+  scene: maison
+  title: Autres
+  icon: mdi:plus-circle-outline
+  printer: sensor.canon_pro_100_series
+  scene_state:
+    lights: "{{ states.light | selectattr('state', 'eq', 'on') | list | count }}"
+  status:
+    text: "{{ 'Nuage HA' if is_state('binary_sensor.remote_ui', 'on') else 'Nuage HA' }}"
+    color: "{{ 'green' if is_state('binary_sensor.remote_ui', 'on') else 'red' }}"
+sections:
+
+  - type: grid
+    cards:
+      - type: heading
+        icon: mdi:bluetooth
+        heading_style: title
+        heading: Bluetooth
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - type: custom:bluetooth-card
+        card_mod:
+          style: |
+            ha-card {
+               box-shadow: var(--couleur_ombre) !important;
+            }
+      
+      - type: heading
+        icon: mdi:cloud-circle-outline
+        heading_style: title
+        heading: Home Assistant
+        grid_options:
+          columns: full
+          rows: 1.1
+
+      - type: custom:cloud-card
+        show_buttons: false
+        hide_url: true
+        show_services: false
+        title: Nuage Home Assistant
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }
+
+  - type: grid
+    cards:
+    
+      - type: heading
+        icon: mdi:zigbee
+        heading_style: title
+        heading: Zigbee
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - type: custom:zigbee-card
+        card_mod:
+          style: |
+            ha-card {
+               box-shadow: var(--couleur_ombre) !important;
+            }
+
+      - type: heading
+        icon: mdi:backup-restore
+        heading_style: title
+        heading: Copies de sécuritées
+        grid_options:
+          columns: full
+          rows: 0.3
+          
+      - type: custom:backup-card
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }
+            
+      - type: heading
+        icon: mdi:alert-circle-outline
+        heading_style: title
+        heading: Alertes
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      - type: custom:child-alert-card
+        entity: binary_sensor.exterieure_alerte_enlevement_canada_alerte_enlevement
+        show_when_clear: true
+        show_image: true
+        title: Alerte AMBER
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }
+
+
+  - type: grid
+    cards:
+
+      - type: heading
+        icon: mdi:alert-outline
+        heading_style: title
+        heading: IQA
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - type: custom:appliance-air-quality-card
+        entity_co2: sensor.maison_dioxyde_de_carbone
+        entity_pm25: sensor.mauricie_quebec_canada_pm2_5
+        name: Qualité de l’air
+        entity_humidity: sensor.maison_humidite
+        entity_temperature: sensor.maison_temperature
+        tiles_position: right
+        thresholds:
+          pm25:
+            - 30
+            - 60
+            - 90
+            - 120
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+        grid_options:
+          columns: full
+        card_mod:
+          style: |
+            ha-card {
+               box-shadow: var(--couleur_ombre) !important;
+            }
+            
+      - type: heading
+        icon: mdi:gas-station-outline
+        heading_style: title
+        heading: Prix essence
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - type: entities
+        entities:
+          - entity: sensor.caa_prix_essence_shawinigan_aujourd_hui
+            type: custom:multiple-entity-row
+            show_state: false
+            name: Shawinigan
+            secondary_info: last-changed
+            entities:
+              - entity: sensor.caa_prix_essence_shawinigan_aujourd_hui
+                name: Actuel
+                unit: $
+              - entity: sensor.caa_prix_essence_shawinigan_un_mois
+                name: 1 Mois
+                unit: $
+              - entity: sensor.caa_prix_essence_shawinigan_un_an
+                name: 1 An
+                unit: $
+        card_mod:
+          style: |
+            ha-card {
+               box-shadow: var(--couleur_ombre) !important;
+            }
+                
+      - type: custom:mini-graph-card
+        hours_to_show: 720
+        show:
+          icon: false
+          name: false
+        entities:
+          - entity: sensor.caa_prix_essence_shawinigan_aujourd_hui
+            color: green
+        card_mod:
+          style: |
+            ha-card {
+               box-shadow: var(--couleur_ombre) !important;
+            }

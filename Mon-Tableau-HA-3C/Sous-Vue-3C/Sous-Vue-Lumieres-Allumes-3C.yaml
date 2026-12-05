@@ -1,0 +1,66 @@
+title: Lumières 3C
+path: Sous-Vue-Lumieres-3C
+icon: mdi:floor-lamp
+subview: true
+type: sections
+max_columns: 3
+cards: []
+dashboard_header:
+  scene: eclairage
+  title: Lumières allumées
+  subtitle: >-
+    {{ states('sensor.nombre_de_lumieres_allumees') }} lumières allumés
+  scene_state:
+    lights: "{{ states.light | selectattr('state', 'eq', 'on') | list | count }}"
+    plugs: "{{ states.switch | selectattr('state', 'eq', 'on') | list | count }}"
+    led: light.govee_tele
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading_style: title
+        heading: Lumières allumées
+        grid_options:
+          columns: full
+          rows: 0.5
+        card_mod:
+          style: |
+            .content.title {
+              font-size: 25px;
+            }
+
+      - type: custom:lumieres-card
+        show_off: false
+        language: fr
+        icon: mdi:lamps
+        show_scenes: false
+        layout: buttons
+        show_header: true
+        exclude:
+          - light.salon
+          - light.lampe_lecture
+          - light.echangeur
+          - light.salle_familiale_2
+          - light.salle_familiale
+          - light.chambre_des_maitres
+          - light.chevets
+          - light.salle_de_bain_2
+          - light.exterieure_avant_2
+          - light.exterieure_avant
+          - light.neviweb130_light_dm2500zb
+          - light.govee_tele_segment_001
+          - light.govee_tele_segment_002
+          - light.govee_tele_segment_003
+          - light.govee_tele_segment_004
+          - light.govee_tele_segment_005
+          - light.govee_tele_segment_006
+          - light.govee_tele_segment_007
+          - light.govee_tele_segment_008
+          - light.govee_tele_segment_009
+          - light.govee_tele_segment_010
+          - light.govee_tele_segment_011
+          - light.govee_tele_segment_012
+          - light.govee_tele_segment_013
+          - light.govee_tele_segment_014
+          - light.govee_tele_segment_015
+    column_span: 3

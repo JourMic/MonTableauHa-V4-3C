@@ -1,0 +1,436 @@
+title: Suivis 3C
+path: Vue-Suivis-3C
+icon: mdi:checkbox-marked-circle-auto-outline
+type: sections
+max_columns: 3
+cards: []
+dashboard_header:
+  scene: suivi
+  title: Suivis
+  icon: mdi:checkbox-marked-circle-auto-outline
+  scene_state:
+    tasks: todo.mes_taches
+    overdue: todo.mes_taches
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        icon: mdi:trash-can-outline
+        heading_style: title
+        heading: Collectes
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      - type: custom:waste-card
+        type_names: category
+        show_upcoming: false
+        entities:
+          - calendar.exterieure_collecte_shawinigan_matieres_compostables
+          - calendar.exterieure_collecte_shawinigan_matieres_recyclables
+          - calendar.exterieure_collecte_shawinigan_ordures
+        colors:
+          garbage: "#606060"
+          recycling: "#1565c0"
+          organic: "#8d6e63"
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }
+
+      - type: heading
+        heading_style: title
+        grid_options:
+          columns: full
+          rows: 1
+        heading: Environnement
+
+      - type: custom:decluttering-card-plus
+        template: climate
+        variables:
+          climate_name: "Salon"
+          climate_temperature: "sensor.maison_temperature"
+          climate_humidity: "sensor.maison_humidite"
+        grid_options:
+          columns: 6
+          rows: auto
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre) !important;
+             }
+
+      - type: custom:decluttering-card-plus
+        template: climate
+        variables:
+          climate_name: "Sous-Sol"
+          climate_temperature: "sensor.maison_sous_sol_temperature"
+          climate_humidity: "sensor.maison_sous_sol_humidite"
+        grid_options:
+          columns: 6
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: climate
+        variables:
+          climate_name: "Chambre"
+          climate_temperature: "sensor.maison_chambre_des_maitres_temperature"
+          climate_humidity: "sensor.maison_chambre_des_maitres_humidite"
+        grid_options:
+          columns: 6
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: climate
+        variables:
+          climate_name: "Bureau"
+          climate_temperature: "sensor.maison_bureau_temperature"
+          climate_humidity: "sensor.maison_bureau_humidite"
+        grid_options:
+          columns: 6
+          rows: auto
+
+  - type: grid
+    cards:
+
+      - type: heading
+        icon: mdi:checkbox-marked-circle-plus-outline
+        heading_style: title
+        heading: Tâches à faires
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      - type: custom:todo-mini-card
+        show_tabs: false
+        show_add: false
+        show_completed: false
+        sort: due
+        entities:
+          - todo.mes_taches
+        max_items: 2
+        grid_options:
+          rows: auto
+          columns: 12
+    
+      - type: heading
+        icon: mdi:flower
+        heading_style: title
+        heading: États du Lis de La Paix
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      - type: custom:plant-card
+        title: Lis de la paix
+        columns: 1
+        show_header: true
+        show_filter: true
+        illustration_theme: auto
+        plants:
+          - name: Lis de la paix
+            plant_type: Aracées
+            variety: Spathiphyllum wallisii
+            room: Salle à manger
+            moisture: sensor.salle_a_manger_testeur_lis_de_la_paix_humidite_du_sol
+            temperature: sensor.salle_a_manger_testeur_lis_de_la_paix_temperature
+            battery: sensor.salle_a_manger_testeur_lis_de_la_paix_batterie
+            min_moisture: 25
+            max_moisture: 55
+            min_temperature: 19
+            max_temperature: 25
+        grid_options:
+          columns: full
+          rows: auto
+        card_mod:
+          style: |
+            ha-card {
+                box-shadow: var(--couleur_ombre) !important;
+            }
+
+      - type: heading
+        heading_style: title
+        grid_options:
+          columns: full
+          rows: 0.6
+        heading: Mouvements
+
+      - type: custom:home-camera-card
+        columns: 3
+        cameras:
+          - camera.camera_salon
+          - camera.camera_cuisine
+          - camera.camera_sous_sol
+          - camera.camera_avant
+          - camera.camera_arriere
+          - camera.camera_allee
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre) !important;
+             }
+        grid_options:
+          columns: 12
+          rows: auto
+
+  - type: grid
+    cards:
+      - type: heading
+        icon: mdi:waves-arrow-up
+        heading_style: title
+        heading: Conditions
+        grid_options:
+          columns: full
+          rows: 0.3
+
+      - type: heading
+        heading_style: title
+        grid_options:
+          columns: 6
+          rows: 1.1
+        heading: Cuisine
+
+      - type: heading
+        heading: Salle à manger
+        heading_style: title
+        grid_options:
+          columns: 6
+          rows: 1.1
+        badges:
+          - type: entity
+            show_state: true
+            show_icon: true
+            entity: sensor.govee_salle_a_manger_battery
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.sensibo_temperature_courante_cuisine"
+          - tuile5_name: "Température"
+          - tuile5_icon: "mdi:thermometer"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.sensibo_humiditee_courante_cuisine"
+          - tuile5_name: "Humidité"
+          - tuile5_icon: "mdi:water-percent"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.govee_salle_a_manger_temperature"
+          - tuile5_name: "Température"
+          - tuile5_icon: "mdi:thermometer"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.govee_salle_a_manger_humidity"
+          - tuile5_name: "Humidité"
+          - tuile5_icon: "mdi:water-percent"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: heading
+        heading_style: title
+        grid_options:
+          columns: 6
+          rows: 1.1
+        heading: Salle d’eau
+        badges:
+          - type: entity
+            show_state: true
+            show_icon: true
+            entity: sensor.govee_salle_deau_battery
+
+      - type: heading
+        heading_style: title
+        grid_options:
+          columns: 6
+          rows: 1.1
+        heading: Tempest
+        badges:
+          - type: entity
+            show_state: true
+            show_icon: true
+            entity: sensor.st_00032986_batterie
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.govee_salle_deau_temperature"
+          - tuile5_name: "Température"
+          - tuile5_icon: "mdi:thermometer"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.govee_salle_deau_humidity"
+          - tuile5_name: "Humidité"
+          - tuile5_icon: "mdi:water-percent"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.st_00032986_temperature"
+          - tuile5_name: "Température"
+          - tuile5_icon: "mdi:thermometer"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.st_00032986_humidite"
+          - tuile5_name: "Humidité"
+          - tuile5_icon: "mdi:water-percent"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: heading
+        heading_style: title
+        grid_options:
+          columns: 6
+          rows: 1.1
+        heading: Salle de bain
+        badges:
+          - type: entity
+            show_state: true
+            show_icon: true
+            entity: sensor.govee_salle_de_bain_battery
+
+      - type: heading
+        heading_style: title
+        grid_options:
+          columns: 6
+          rows: 1.1
+        heading: Salle de repos
+        badges:
+          - type: entity
+            show_state: true
+            show_icon: true
+            entity: sensor.boudoirte_batterie
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.govee_salle_de_bain_temperature"
+          - tuile5_name: "Température"
+          - tuile5_icon: "mdi:thermometer"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.govee_salle_de_bain_humidity"
+          - tuile5_name: "Humidité"
+          - tuile5_icon: "mdi:water-percent"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.sensibo_temperature_courante_salle_de_repos"
+          - tuile5_name: "Température"
+          - tuile5_icon: "mdi:thermometer"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.sensibo_humiditee_courante_salle_de_repos"
+          - tuile5_name: "Humidité"
+          - tuile5_icon: "mdi:water-percent"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: heading
+        heading_style: title
+        grid_options:
+          columns: 6
+          rows: 1
+        heading: Ch. des invités
+        badges:
+          - type: entity
+            show_state: true
+            show_icon: true
+            entity: sensor.govee_chambre_invites_battery
+
+      - type: heading
+        heading_style: title
+        grid_options:
+          columns: 6
+          rows: 1.1
+        heading: Atelier
+        badges:
+          - type: entity
+            show_state: true
+            show_icon: true
+            entity: sensor.govee_atelier_battery
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.govee_chambre_invites_temperature"
+          - tuile5_name: "Température"
+          - tuile5_icon: "mdi:thermometer"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.govee_chambre_invites_humidity"
+          - tuile5_name: "Humidité"
+          - tuile5_icon: "mdi:water-percent"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.govee_atelier_temperature"
+          - tuile5_name: "Température"
+          - tuile5_icon: "mdi:thermometer"
+        grid_options:
+          columns: 3
+          rows: auto
+
+      - type: custom:decluttering-card-plus
+        template: tuiles_5
+        variables:
+          - tuile5_entity: "sensor.govee_atelier_humidity"
+          - tuile5_name: "Humidité"
+          - tuile5_icon: "mdi:water-percent"
+        grid_options:
+          columns: 3
+          rows: auto

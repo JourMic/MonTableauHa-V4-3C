@@ -1,0 +1,49 @@
+title: Historiques des Températures 3C
+path: Sous-Vue-Historique-Des-Températures-3C
+icon: mdi:thermometer-lines
+subview: true
+type: sections
+max_columns: 3
+cards: []
+dashboard_header:
+  scene: meteo
+  title: Météo
+  icon: mdi:weather-partly-snowy-rainy
+  subtitle: >-
+    {{ states('sensor.date_du_jour') }} - {{ now().strftime("%H:%M") }} -
+    {{ states('sensor.periode_du_jour') }} {{ state_attr('person.nasdemichel', 'friendly_name') }}
+  scene_state:
+    condition: weather.forecast_shawinigan_sud
+    temperature: sensor.st_00032986_temperature
+    wind: sensor.st_00032986_vitesse_du_vent
+sections:
+  - type: grid
+    cards:
+      - type: custom:temperature-range-card
+        title: Historiques des Températures
+        default_period: 10d
+        show_scale: true
+        show_current: true
+        gradient_mode: global
+        bar_height: 18
+        available_periods:
+          - 10d
+          - 15d
+          - 30d
+          - 10w
+          - 20w
+          - 6m
+          - 12m
+          - 24m
+          - 36m
+        entities:
+          - entity: sensor.st_00032986_temperature
+            name: Station Tempest
+          - entity: sensor.shawinigan_temperature
+            name: Env. Canada
+          - entity: sensor.pirateweather_temperature
+            name: Pirateweather
+        grid_options:
+          rows: auto
+          columns: full
+    column_span: 3

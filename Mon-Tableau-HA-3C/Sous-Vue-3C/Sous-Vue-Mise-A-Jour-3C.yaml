@@ -1,0 +1,34 @@
+title: Mise à jours 3C
+path: Sous-Vue-Mise-A-Jour-3C
+icon: mdi:update
+subview: true
+type: sections
+max_columns: 3
+cards: []
+dashboard_header:
+  scene: mises_a_jour # or mises_a_jour
+  title: Mise à jours
+  scene_state:
+    updates: "{{ states.update | selectattr('state', 'eq', 'on') | list | count }}"
+    installing: "{{ states.update | selectattr('attributes.in_progress', 'eq', true) | list | count > 0 }}"
+  subtitle: >-
+    {{ states('sensor.date_du_jour') }} - {{ now().strftime("%H:%M") }}
+sections:
+  - type: grid
+    cards:
+      - type: custom:serveur-ha-maj-card
+        title: Home Assistant
+        subtitle: Serveur domotique
+        ssl_warn: 30
+        ssl_alert: 20
+        include_hacs: true
+        include_devices: true
+        updates_first: true
+        show_system: true
+        show_info: true
+        show_apps: true
+        theme: v2
+        grid_options:
+          columns: full
+          rows: auto
+    column_span: 3

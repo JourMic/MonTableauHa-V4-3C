@@ -1,0 +1,353 @@
+title: Chauffage 3C
+path: Vue-Chauffage-3C
+icon: mdi:radiator
+type: sections
+max_columns: 3
+cards: []
+dashboard_header:
+  scene: chauffage
+  title: Chauffage
+  icon: mdi:radiator
+  scene_state:
+    heating: "{{ state_attr('climate.salle_familiale', 'hvac_action') }}"
+    temperature: sensor.maison_temperature
+    mode: climate.sensibo_cuisine
+    boiler: switch.chauffe_eau
+    
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading: Salon
+        heading_style: title
+        icon: mdi:home-search
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      - type: custom:netatmo-card
+        module_type: indoor
+        entity: sensor.maison_temperature
+        name: Salon
+        humidity_entity: sensor.maison_humidite
+        co2_entity: sensor.maison_dioxyde_de_carbone
+        trend_entity: sensor.maison_tendance_de_la_temperature
+        noise_entity: sensor.maison_bruit
+        module_scale: 0.69
+        connectivity_entity: binary_sensor.maison_connectivite
+        grid_options:
+          rows: auto
+          columns: 12
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre);
+            }
+
+  - type: grid
+    cards:
+      # Début de l'afficahge pour la tablette
+
+      - type: heading
+        heading: Bureau
+        heading_style: title
+        icon: mdi:home-search
+        grid_options:
+          columns: 6
+          rows: 0.5
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 768px)"
+
+      - type: heading
+        heading: Sous-Sol
+        heading_style: title
+        icon: mdi:home-search
+        grid_options:
+          columns: 6
+          rows: 0.5
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 768px)"
+
+      - type: custom:netatmo-card
+        module_type: indoor_extra
+        entity: sensor.maison_bureau_temperature
+        name: Bureau
+        humidity_entity: sensor.maison_bureau_humidite
+        co2_entity: sensor.maison_bureau_dioxyde_de_carbone
+        trend_entity: sensor.maison_bureau_tendance_de_la_temperature
+        battery_entity: sensor.maison_bureau_batterie
+        connectivity_entity: binary_sensor.maison_bureau_connectivite
+        grid_options:
+          rows: 2.5
+          columns: 6
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre);
+            }
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 768px)"
+
+      - type: custom:netatmo-card
+        module_type: indoor_extra
+        entity: sensor.maison_sous_sol_temperature
+        name: Sous-Sol
+        humidity_entity: sensor.maison_sous_sol_humidite
+        co2_entity: sensor.maison_sous_sol_dioxyde_de_carbone
+        trend_entity: sensor.maison_sous_sol_tendance_de_la_temperature
+        battery_entity: sensor.maison_sous_sol_batterie
+        connectivity_entity: binary_sensor.maison_sous_sol_connectivite
+        grid_options:
+          rows: 2.5
+          columns: 6
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre);
+            }
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 768px)"
+
+      # Début de l'afficahge pour le téléphone
+
+      - type: heading
+        heading: Bureau
+        heading_style: title
+        icon: mdi:home-search
+        grid_options:
+          columns: full
+          rows: auto
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 0px) and (max-width: 767px)"
+
+      - type: custom:netatmo-card
+        module_type: indoor_extra
+        entity: sensor.maison_bureau_temperature
+        name: Bureau
+        humidity_entity: sensor.maison_bureau_humidite
+        co2_entity: sensor.maison_bureau_dioxyde_de_carbone
+        trend_entity: sensor.maison_bureau_tendance_de_la_temperature
+        battery_entity: sensor.maison_bureau_batterie
+        connectivity_entity: binary_sensor.maison_bureau_connectivite
+        grid_options:
+          rows: auto
+          columns: full
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre);
+            }
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 0px) and (max-width: 767px)"
+
+      - type: heading
+        heading: Sous-Sol
+        heading_style: title
+        icon: mdi:home-search
+        grid_options:
+          columns: full
+          rows: auto
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 0px) and (max-width: 767px)"
+
+      - type: custom:netatmo-card
+        module_type: indoor_extra
+        entity: sensor.maison_sous_sol_temperature
+        name: Sous-Sol
+        humidity_entity: sensor.maison_sous_sol_humidite
+        co2_entity: sensor.maison_sous_sol_dioxyde_de_carbone
+        trend_entity: sensor.maison_sous_sol_tendance_de_la_temperature
+        battery_entity: sensor.maison_sous_sol_batterie
+        connectivity_entity: binary_sensor.maison_sous_sol_connectivite
+        grid_options:
+          rows: auto
+          columns: full
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre);
+            }
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 0px) and (max-width: 767px)"
+
+  - type: grid
+    cards:
+      # Début de l'afficahge pour la tablette
+
+      - type: heading
+        heading: Chambre
+        heading_style: title
+        icon: mdi:home-search
+        grid_options:
+          columns: 6
+          rows: 0.5
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 768px)"
+
+      - type: heading
+        heading: Extérieur
+        heading_style: title
+        icon: mdi:home-search
+        grid_options:
+          columns: 6
+          rows: 0.5
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 768px)"
+
+      - type: custom:netatmo-card
+        module_type: indoor_extra
+        entity: sensor.maison_chambre_des_maitres_temperature
+        name: Chambre Maîtres
+        humidity_entity: sensor.maison_chambre_des_maitres_humidite
+        co2_entity: sensor.maison_chambre_des_maitres_dioxyde_de_carbone
+        trend_entity: sensor.maison_chambre_des_maitres_tendance_de_la_temperature
+        battery_entity: sensor.maison_chambre_des_maitres_batterie
+        connectivity_entity: binary_sensor.maison_chambre_des_maitres_connectivite
+        grid_options:
+          rows: 2.5
+          columns: 6
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre);
+            }
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 768px)"
+
+      - type: custom:netatmo-card
+        module_type: outdoor
+        entity: sensor.maison_thermopompe_temperature
+        name: Thermopompe
+        color_temperature: true
+        temp_cold: 0
+        temp_hot: 28
+        module_scale: 0.95
+        humidity_entity: sensor.maison_thermopompe_humidite
+        trend_entity: sensor.maison_thermopompe_tendance_de_la_temperature
+        battery_entity: sensor.maison_thermopompe_batterie
+        connectivity_entity: binary_sensor.maison_thermopompe_connectivite
+        grid_options:
+          rows: 2.5
+          columns: 6
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre);
+            }
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 768px)"
+
+      # Début de l'afficahge pour le téléphone
+
+      - type: heading
+        heading: Chambre des maîtres
+        heading_style: title
+        icon: mdi:home-search
+        grid_options:
+          columns: full
+          rows: auto
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 0px) and (max-width: 767px)"
+
+      - type: custom:netatmo-card
+        module_type: indoor_extra
+        entity: sensor.maison_chambre_des_maitres_temperature
+        name: Chambre Maîtres
+        humidity_entity: sensor.maison_chambre_des_maitres_humidite
+        co2_entity: sensor.maison_chambre_des_maitres_dioxyde_de_carbone
+        trend_entity: sensor.maison_chambre_des_maitres_tendance_de_la_temperature
+        battery_entity: sensor.maison_chambre_des_maitres_batterie
+        connectivity_entity: binary_sensor.maison_chambre_des_maitres_connectivite
+        grid_options:
+          rows: auto
+          columns: full
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre);
+            }
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 0px) and (max-width: 767px)"
+
+      - type: heading
+        heading: Themopompe
+        heading_style: title
+        icon: mdi:home-search
+        grid_options:
+          columns: full
+          rows: auto
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 0px) and (max-width: 767px)"
+
+      - type: custom:netatmo-card
+        module_type: outdoor
+        entity: sensor.maison_thermopompe_temperature
+        name: Thermopompe
+        color_temperature: true
+        temp_cold: 0
+        temp_hot: 28
+        humidity_entity: sensor.maison_thermopompe_humidite
+        trend_entity: sensor.maison_thermopompe_tendance_de_la_temperature
+        battery_entity: sensor.maison_thermopompe_batterie
+        connectivity_entity: binary_sensor.maison_thermopompe_connectivite
+        grid_options:
+          rows: auto
+          columns: full
+        card_mod:
+          style: |
+            ha-card {
+              box-shadow: var(--couleur_ombre);
+            }
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 0px) and (max-width: 767px)"
+
+  - type: grid
+    cards:
+      - type: heading
+        icon: mdi:radiator-disabled
+        heading_style: title
+        heading: Chauffage
+        grid_options:
+          columns: full
+          rows: 0.5
+
+      # Affichages pour les tablettes
+
+      - type: custom:decluttering-card-plus
+        template: chauffages
+        grid_options:
+          rows: auto
+          columns: 36
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 768px)"
+
+      # Affichages pour les téléphones
+
+      - type: custom:decluttering-card-plus
+        template: chauffages
+        variables:
+          chauffages_columns: 2
+        grid_options:
+          rows: auto
+          columns: 36
+        visibility:
+          - condition: screen
+            media_query: "(min-width: 0px) and (max-width: 767px)"
+    column_span: 3

@@ -1,0 +1,28 @@
+template:
+
+  - sensor:
+ 
+      - name: "Date du jour"
+        unique_id: "date_du_jour"
+        state: >
+          {% set months = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"] %}
+          {% set days = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"] %}
+          {% set month = months[now().strftime('%m') | int -1] %}  
+          {% set day = days[now().strftime('%w') | int -1] %}  
+          {{ day + ' ' + now().strftime('%d') + ' ' + month }}
+
+      - name: "Période du jour"
+        unique_id: "periode_du_jour"
+        state: >
+          {% set hour = now().hour %}
+          {% if 1 <= hour < 5 %}
+            Bon nuit!
+          {% elif 5 <= hour < 12 %}
+            Bon matin!
+          {% elif 12 <= hour < 18 %}
+            Bon après midi!
+          {% else %}
+            Bonne soirée!
+          {% endif %}
+
+

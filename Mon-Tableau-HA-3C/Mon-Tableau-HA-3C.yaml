@@ -1,0 +1,38 @@
+# Templates
+
+decluttering_templates: !include Templates-3C/decluttering-templates.yaml
+
+# Tableau de bord
+
+title: Mon Tableau HA
+
+dashboard_header:
+  collapse_on_scroll: false
+  subtitle: >-
+    {{ states('sensor.date_du_jour') }} - {{ now().strftime("%H:%M") }}
+    - {{ states('sensor.periode_du_jour') }} {{ state_attr('person.nasdemichel', 'friendly_name') }}
+
+views:
+  # Vues principales
+
+  - !include Vues-3C/Vue-Principale-3C.yaml
+  - !include Vues-3C/Vue-Chauffage-3C.yaml
+  - !include Vues-3C/Vue-Eclairages-3C.yaml
+  - !include Vues-3C/Vue-Meteo-3C.yaml
+  - !include Vues-3C/Vue-Energie-3C.yaml
+  - !include Vues-3C/Vue-Hilo-3C.yaml
+  - !include Vues-3C/Vue-Systeme-3C.yaml
+  - !include Vues-3C/Vue-Equipement—3C.yaml
+  - !include Vues-3C/Vue-Suivis-3C.yaml
+  - !include Vues-3C/Vue-Autres-3C.yaml
+  - !include Vues-3C/Vue-Voitures-3C.yaml
+
+  # Sous vues
+
+  - !include Sous-Vue-3C/Sous-Vue-Mise-A-Jour-3C.yaml
+  - !include Sous-Vue-3C/Sous-Vue-Lumieres-Allumes-3C.yaml
+  - !include Sous-Vue-3C/Sous-Vue-Historique-Des-Températures-3C.yaml
+  - !include Sous-Vue-3C/Sous-Vue-Personne-Brigitte-3C.yaml
+  - !include Sous-Vue-3C/Sous-Vue-Personne-Valerie-3C.yaml
+  - !include Sous-Vue-3C/Sous-Vue-Personne-Claude-3C.yaml
+  - !include Sous-Vue-3C/Sous-Vue-Personne-Michel-3C.yaml
