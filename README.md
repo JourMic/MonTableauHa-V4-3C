@@ -6,12 +6,9 @@
 
 <img width="1376" height="1032" alt="image" src="https://github.com/user-attachments/assets/c58af9e7-2359-44c4-b494-ad08fbd0622f" />
 
-
 <img width="1376" height="1032" alt="image" src="https://github.com/user-attachments/assets/81415671-ddc4-4eb5-b96b-acfcf5e3c184" />
 
 <img width="2752" height="2064" alt="image" src="https://github.com/user-attachments/assets/161b86c8-3922-4ce4-bbaf-d824b37c31c7" />
-
-<img width="2752" height="2064" alt="image" src="https://github.com/user-attachments/assets/cd3857fe-a865-4a08-ac96-53f38e6d4bab" />
 
 <img width="2752" height="2064" alt="image" src="https://github.com/user-attachments/assets/b706dc75-5e8b-4378-9bbf-60346f6c8aa9" />
 
